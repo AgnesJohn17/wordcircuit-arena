@@ -1,23 +1,20 @@
-# WordCircuit Arena 🎮
+# WordCircuit Arena
 
-**An original two-player word-tile strategy game** with a polished browser UI, real-time match updates, a playable practice bot, and a C#/.NET game engine.
+A browser-based multiplayer word-placement game showcasing backend engineering with ASP.NET Core, real-time communication, and persistent game state.
 
-**Tech:** C# 14 · ASP.NET Core 10 · WebSockets · SQLite · HTML/CSS/JavaScript · xUnit · Docker · GitHub Actions.
+**C# · .NET 10 · REST APIs · WebSockets · SQLite · JavaScript · xUnit · Docker**
 
-> ⚠️ AI-assisted portfolio starter. This repository was created with AI assistance. Review the code, run the tests, learn the design, and contribute your own features before representing it as independently built in job applications. This is not affiliated with Zynga, Words With Friends, or any other commercial word game.
+[Run locally](#quickstart) · [API reference](#api) · [Architecture](#architecture) · [Testing](#test-and-deployment)
 
-## Why it's an upgrade
+## Highlights
 
-| Previous WordCircuit | WordCircuit Arena |
-| --- | --- |
-| Enter a word in a text field | Place words on an interactive 11×11 game board |
-| Chain words by their last letter | Connect horizontally or vertically, reusing existing letters |
-| Simple turn order | Browser multiplayer rooms, separate secret seat tokens, and real-time updates |
-| Single-word scoring | Premium squares, main words, perpendicular cross-words, and a 7-tile bonus |
-| Two human players required | Optional deterministic greedy scoring bot |
-| Basic page | Responsive dark-themed interface with move preview, board, scores, history and leaderboard |
+- Interactive 11×11 board with premium squares, connected-word validation and scoring.
+- Two-player rooms with invitation links and an optional greedy-search practice bot.
+- REST endpoints and WebSocket notifications for live match updates.
+- SQLite persistence with optimistic concurrency checks.
+- Automated xUnit tests and GitHub Actions workflow; Docker configuration for local execution.
 
-**Note:** This is **not** a clone of Scrabble or Words With Friends. There is **no tile rack or tile bag**: players choose eligible dictionary words, place them on a board and score connected word formations. It is a scoped original word-placement game focused on backend engineering and gameplay rules.
+**Project status:** AI-assisted portfolio demonstration, runnable locally. No public hosted demo is currently verified. The game uses a limited demonstration dictionary and does not have a tile rack or bag.
 
 ## Quickstart
 
@@ -100,14 +97,12 @@ flowchart LR
 
 This is a **local/portfolio demonstration**, not a public production service. Client seat tokens are bearer secrets persisted as SHA-256 hashes, while the browser stores the raw token in localStorage. Room IDs are shareable; all holders of a room URL can read the public match state. There is no account system, user registration, durable rate-limiting, anti-abuse controls, HTTPS configuration, or distributed WebSocket coordination. SQLite is suited to one demo server instance, not distributed game infrastructure. Add identity management, access restrictions, input/request rate limits, telemetry and database hardening before public deployment.
 
-## Next contributions worth making personally
+## Future improvements
 
-1. Expand the licensed dictionary and implement seven-letter racks and a tile bag.
-2. Add accounts, robust reconnect/session recovery and best-of-three matches.
-3. Add multiplayer integration tests and load tests (for competing moves and WebSocket fan-out).
-4. Document measured throughput and latency from a repeatable benchmark.
-5. Add player rankings, matchmaking and end-to-end UX tests.
+- Broader licensed dictionary and optional letter racks.
+- Stronger session recovery, abuse prevention and deployment hardening.
+- Additional multiplayer integration and load testing.
 
-### Internship portfolio advice
+## Development note
 
-Show the playable app and explain decisions about **C# objects, API contracts, concurrency, board algorithms, versioned persistence and WebSockets**. Be prepared to demonstrate tests running and walk through a real request end to end. Do not claim production scale, deployed hosting or measured performance until independently verified.
+This project was created with AI assistance as a learning and portfolio starter. It is not affiliated with any commercial word game. Test coverage is documented above, but a clean test run and production readiness have not been independently verified.
