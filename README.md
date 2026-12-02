@@ -16,6 +16,10 @@ A browser-based multiplayer word-placement game showcasing backend engineering w
 
 **Project status:** AI-assisted portfolio demonstration, runnable locally. No public hosted demo is currently verified. The game uses a limited demonstration dictionary and does not have a tile rack or bag.
 
+## Gameplay screenshot
+
+![WordCircuit Arena gameplay against the practice bot](gameplay-screenshot.png)
+
 ## Quickstart
 
 Requires [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0).
