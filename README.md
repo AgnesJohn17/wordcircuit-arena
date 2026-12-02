@@ -4,7 +4,7 @@ A browser-based multiplayer word-placement game showcasing backend engineering w
 
 **C# · .NET 10 · REST APIs · WebSockets · SQLite · JavaScript · xUnit · Docker**
 
-[Run locally](#quickstart) · [API reference](#api) · [Architecture](#architecture) · [Testing](#test-and-deployment)
+[Play live demo](https://wordcircuit-arena.onrender.com) · [Run locally](#quickstart) · [API reference](#api) · [Architecture](#architecture) · [Testing](#test-and-deployment)
 
 ## Highlights
 
@@ -14,7 +14,13 @@ A browser-based multiplayer word-placement game showcasing backend engineering w
 - SQLite persistence with optimistic concurrency checks.
 - Automated xUnit tests and GitHub Actions workflow; Docker configuration for local execution.
 
-**Project status:** AI-assisted portfolio demonstration, runnable locally. No public hosted demo is currently verified. The game uses a limited demonstration dictionary and does not have a tile rack or bag.
+**Project status:** AI-assisted portfolio demonstration, runnable locally. A public demonstration is hosted on Render's free plan; room creation and bot gameplay have been manually demonstrated. The service may sleep when inactive, and saved games may be lost on restart. The game uses a limited demonstration dictionary and does not have a tile rack or bag.
+
+## Live demo
+
+**[Play WordCircuit Arena](https://wordcircuit-arena.onrender.com)**
+
+Create a room and select **Play against Arena Bot** to try the game. Free hosting may delay the first request. Use a nickname rather than personal information.
 
 ## Gameplay screenshot
 
