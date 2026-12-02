@@ -1,0 +1,23 @@
+# Build outputs and IDE files
+**/bin/
+**/obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+TestResults/
+*.trx
+coverage/
+*.db
+*.db-shm
+*.db-wal
+.env
+.DS_Store
+
+# Arena state and local caches
+*.db
+*.db-shm
+*.db-wal
+.idea/
+.vs/

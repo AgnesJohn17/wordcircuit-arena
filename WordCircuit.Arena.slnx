@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/WordCircuit.Arena.Domain/WordCircuit.Arena.Domain.csproj" />
+  <Project Path="src/WordCircuit.Arena.Api/WordCircuit.Arena.Api.csproj" />
+  <Project Path="tests/WordCircuit.Arena.Tests/WordCircuit.Arena.Tests.csproj" />
+</Solution>

@@ -1,0 +1,28 @@
+@host = http://localhost:5082
+
+### API health
+GET {{host}}/health
+
+### Create game (paste returned id and host token into the following requests)
+POST {{host}}/api/games
+Content-Type: application/json
+
+{"playerName":"Agnes"}
+
+### View a room
+GET {{host}}/api/games/REPLACE_WITH_GAME_ID
+
+### Start bot (host seat token)
+POST {{host}}/api/games/REPLACE_WITH_GAME_ID/bot
+Content-Type: application/json
+
+{"token":"REPLACE_WITH_HOST_TOKEN"}
+
+### Place a word across the centre
+POST {{host}}/api/games/REPLACE_WITH_GAME_ID/moves
+Content-Type: application/json
+
+{"token":"REPLACE_WITH_HOST_TOKEN","word":"STAR","row":5,"col":4,"direction":0}
+
+### Leaderboard
+GET {{host}}/api/leaderboard

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b1024"/>
+  <title>WordCircuit Arena — Word Strategy, Reimagined</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="aurora aurora-one" aria-hidden="true"></div><div class="aurora aurora-two" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="WordCircuit Arena home"><span class="brand-icon">W<span>✦</span></span><span>WORDCIRCUIT <strong>ARENA</strong></span></a>
+      <div class="header-right"><span class="live-dot"></span><span>STRATEGY • WORDS • SKILL</span><span class="pill">v1.0 / beta</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><span class="eyebrow">THE NEXT MOVE IS YOURS</span><h1>Words meet <em>strategy.</em></h1><p>Claim the board. Connect your letters. Outscore your opponent in a multiplayer word arena built for clever moves.</p></div>
+        <div class="intro-side"><span class="tiny-label">PLAY MODE</span><strong>11 × 11</strong><span>TACTICAL BOARD</span></div>
+      </section>
+
+      <section class="setup panel" id="setupPanel">
+        <div class="setup-copy"><span class="section-kicker">01 / GET STARTED</span><h2>Enter the arena</h2><p>Create a room and challenge a friend, or choose a practice match against the scoring bot.</p></div>
+        <div class="setup-controls"><label for="playerName">YOUR PLAYER NAME</label><input id="playerName" maxlength="24" autocomplete="nickname" placeholder="e.g. Agnes"/><div class="btnrow"><button class="button primary" id="createBtn">Create a room <span>↗</span></button><button class="button secondary" id="joinBtn" hidden>Join this room <span>→</span></button></div><p id="joinNote" class="small muted" hidden>You've been invited to a room. Enter your name and click join.</p></div>
+      </section>
+
+      <section class="arena" id="arenaPanel" hidden>
+        <div class="arena-left">
+          <div class="matchbar panel"><div><span class="section-kicker">LIVE MATCH</span><h2 id="matchName">ARENA #—</h2><span class="small muted" id="roomStatus">Waiting for challenger...</span></div><div class="actions"><span class="connection" id="connectionLabel">● CONNECTING</span><button class="button tiny secondary" id="inviteBtn">Copy invite link</button></div></div>
+          <div class="scoreboard">
+            <div class="score-tile active" id="p0"><span class="player-index">01 / HOST</span><strong id="p0name">Player One</strong><span class="pts" id="p0score">0<span>PTS</span></span></div>
+            <div class="versus">VS</div>
+            <div class="score-tile" id="p1"><span class="player-index">02 / CHALLENGER</span><strong id="p1name">Waiting...</strong><span class="pts" id="p1score">0<span>PTS</span></span></div>
+          </div>
+          <div class="game-board-wrap panel"><div class="board-top"><span>ARENA BOARD</span><span id="turnIndicator">YOUR TURN?</span></div><div id="board" class="board" role="grid" aria-label="Word placement game board"></div><div class="board-legend"><span><i class="legend star">★</i> START</span><span><i class="legend dl"></i> 2× LETTER</span><span><i class="legend tl"></i> 3× LETTER</span><span><i class="legend dw"></i> 2× WORD</span><span><i class="legend tw"></i> 3× WORD</span></div></div>
+        </div>
+        <aside class="sidebar">
+          <section class="panel control-panel"><span class="section-kicker">02 / YOUR MOVE</span><h2>Make a play</h2><p class="muted small">Select a starting square. Your word must connect to an existing letter. The first move crosses the centre ★.</p><label for="wordInput">WORD</label><input id="wordInput" maxlength="11" placeholder="e.g. STAR" spellcheck="false" autocomplete="off"/><div class="input-row"><div><label for="direction">DIRECTION</label><select id="direction"><option value="0">→ Across</option><option value="1">↓ Down</option></select></div><div><label>START POSITION</label><div class="position" id="selectedPosition">F6</div></div></div><div class="btnrow"><button class="button primary" id="playBtn">Place word <span>↗</span></button><button class="button secondary" id="passBtn">Pass</button></div><div class="hint"><span class="hint-icon">✦</span><span>New letters earn premium square bonuses. Cross-words score too.</span></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>
+          <section class="panel room-panel" id="roomPanel"><span class="section-kicker">03 / MATCH ROOM</span><h3>Get an opponent</h3><p class="small muted">Share the room link with a second browser on the same server, or start a solo practice match.</p><button id="botBtn" class="button secondary full">Play against Arena Bot <span>↗</span></button><p class="small muted" id="seatNote"></p></section>
+          <section class="panel history-panel"><div class="section-heading"><span class="section-kicker">MOVE HISTORY</span><span id="moveCount" class="small muted">00 MOVES</span></div><div id="history" class="move-history"><p class="small muted">No moves yet. Your first move is waiting.</p></div></section>
+        </aside>
+      </section>
+
+      <section class="below"><div class="how"><span class="section-kicker">HOW TO PLAY</span><h2>Play smart. <em>Score big.</em></h2><div class="rule-grid"><div><span>01</span><h3>Connect words</h3><p>Build a word across or down, using letters already on the board.</p></div><div><span>02</span><h3>Claim bonuses</h3><p>Double and triple squares multiply scores on newly placed letters.</p></div><div><span>03</span><h3>Win the match</h3><p>Score the most after 30 turns, or finish with two consecutive passes.</p></div></div></div><div class="leaderboard panel"><div class="section-heading"><span class="section-kicker">THE LEADERBOARD</span><span class="trophy">✦</span></div><div id="leaderboard"><p class="small muted">The board is clear. Be the first champion.</p></div></div></section>
+    </main>
+    <footer><div class="brand footer-brand"><span class="brand-icon">W<span>✦</span></span><span>WORDCIRCUIT <strong>ARENA</strong></span></div><p>Original portfolio learning project · Built with C# / ASP.NET Core / WebSockets / SQLite</p><p>No affiliation with Zynga or Words With Friends.</p></footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body></html>
